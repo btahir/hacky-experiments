@@ -56,15 +56,14 @@ export async function generateMetadata({
         url: canonicalPath,
         title: `${metadata.title} | ${siteConfig.name}`,
         description: metadata.excerpt || 'Read our latest blog post.',
-        images: [siteConfig.ogImage],
         publishedTime: validDate(metadata.date),
         authors: [siteConfig.creator.name],
         tags: metadata.tags,
       },
       twitter: {
+        card: 'summary_large_image',
         title: `${metadata.title} | ${siteConfig.name}`,
         description: metadata.excerpt || 'Read our latest blog post.',
-        images: [siteConfig.ogImage],
       },
     }
   } catch (error) {

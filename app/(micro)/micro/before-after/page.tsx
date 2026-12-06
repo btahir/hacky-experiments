@@ -1,14 +1,8 @@
 import BeforeAfterClient from "./before-after-client";
 import { Metadata } from "next";
+import { microMetadata } from "@/lib/micro-experiments";
 
-export const metadata: Metadata = {
-  title: "Before After Comparison | Hacky Experiments",
-  description:
-    "A tool to quickly get a before and after comparison of an image.",
-  openGraph: {
-    images: [{ url: "/micro-experiments/before-after.png" }],
-  },
-};
+export const metadata: Metadata = microMetadata('before-after')
 
 export default function BeforeAfterPage() {
   return <BeforeAfterClient />;

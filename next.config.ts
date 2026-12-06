@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
 
   // Include local content in server bundles for API routes, pagination and sitemap.
   outputFileTracingIncludes: {
-    '/*': ['./content/experiments/**/*.md', './content/media.json'],
+    '/*': ['./content/experiments/**/*.md', './content/media.json', './lib/og/fonts/*.ttf'],
   },
 
   // Turbopack needs explicit loader rules for MDX

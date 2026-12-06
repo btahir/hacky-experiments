@@ -1,14 +1,8 @@
 import VoiceMorphClient from "./voice-morph-client";
 import { Metadata } from "next";
+import { microMetadata } from "@/lib/micro-experiments";
 
-export const metadata: Metadata = {
-  title: "VoiceMorph Studio | Hacky Experiments",
-  description:
-    "Transform videos by changing speech using AI-powered speech-to-speech conversion. Upload a video and audio file to create the perfect voice match.",
-  openGraph: {
-    images: [{ url: "/micro-experiments/voice-morph.svg" }],
-  },
-};
+export const metadata: Metadata = microMetadata('voice-morph')
 
 export default function VoiceMorphPage() {
   return <VoiceMorphClient />;

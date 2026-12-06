@@ -1,13 +1,8 @@
 import JFKClient from './jfk-client'
 import { Metadata } from 'next'
+import { microMetadata } from '@/lib/micro-experiments'
 
-export const metadata: Metadata = {
-  title: 'JFK Files | Hacky Experiments',
-  description: 'A collection of JFK files.',
-  openGraph: {
-    images: [{ url: '/micro-experiments/jfk.png' }],
-  },
-}
+export const metadata: Metadata = microMetadata('jfk')
 
 function JFKPage() {
   return <JFKClient />

@@ -38,7 +38,7 @@ export async function generateStoryWithGemini(
         return { 
           success: false, 
           error: "Invalid input", 
-          details: validationError.errors.map(e => e.message).join(", ") 
+          details: validationError.issues.map(e => e.message).join(", ") 
         };
       }
     }

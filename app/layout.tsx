@@ -59,7 +59,6 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: siteConfig.description,
     creator: siteConfig.creator.handle,
-    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,

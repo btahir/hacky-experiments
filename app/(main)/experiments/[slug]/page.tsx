@@ -20,13 +20,6 @@ export async function generateMetadata({ params }: ExperimentPageProps): Promise
   if (!post) notFound()
 
   const canonicalPath = `/experiments/${post.slug}`
-  const image = {
-    url: absoluteUrl(post.heroImage.url),
-    width: post.heroImage.width,
-    height: post.heroImage.height,
-    alt: post.heroImage.description || post.heroImage.title || post.title,
-  }
-
   return {
     title: post.title,
     description: post.description,
@@ -36,7 +29,6 @@ export async function generateMetadata({ params }: ExperimentPageProps): Promise
       url: canonicalPath,
       title: `${post.title} | ${siteConfig.name}`,
       description: post.description,
-      images: [image],
       publishedTime: post.publishDate,
       modifiedTime: post.updatedAt,
       authors: [siteConfig.creator.name],
@@ -45,7 +37,6 @@ export async function generateMetadata({ params }: ExperimentPageProps): Promise
       card: 'summary_large_image',
       title: `${post.title} | ${siteConfig.name}`,
       description: post.description,
-      images: [image],
     },
   }
 }
