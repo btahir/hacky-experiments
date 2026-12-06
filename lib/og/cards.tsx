@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
-import { fetchPost } from '@/lib/content/experiments'
+import { fetchAllPosts, fetchPost } from '@/lib/content/experiments'
 import { getAllPosts } from '@/lib/mdx'
-import { getMicroExperiment } from '@/lib/micro-experiments'
+import { getMicroExperiment, microExperiments } from '@/lib/micro-experiments'
 import { renderOgCard } from './render'
 
 export async function experimentOgImage(slug: string) {
@@ -39,5 +39,38 @@ export async function microOgImage(id: string) {
     description: experiment.description,
     tags: experiment.tags,
     path: `/micro${experiment.path}`,
+  })
+}
+
+// Section index cards for /experiments, /blog and /micro.
+export async function experimentsIndexOgImage() {
+  const posts = await fetchAllPosts()
+  return renderOgCard({
+    kicker: `${posts.length} experiments`,
+    title: 'Experiments',
+    description: 'AI apps, open-source tools and side projects, each with a write-up of how it works.',
+    path: '/experiments',
+    gallery: posts.slice(0, 3).map((post) => post.heroImage.url),
+  })
+}
+
+export async function blogIndexOgImage() {
+  const posts = await getAllPosts()
+  return renderOgCard({
+    kicker: `${posts.length} essays`,
+    title: 'Blog',
+    description: 'Essays on building fast, working with AI and where technology is heading.',
+    path: '/blog',
+    byline: true,
+  })
+}
+
+export async function microIndexOgImage() {
+  return renderOgCard({
+    kicker: `${microExperiments.length} micro experiments`,
+    title: 'Micro Experiments',
+    description: 'Small tools you can try in the browser: GIF face swaps, flip books, before and after shots and more.',
+    tags: [...new Set(microExperiments.flatMap((item) => item.tags))].slice(0, 4),
+    path: '/micro',
   })
 }

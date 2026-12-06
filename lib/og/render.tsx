@@ -176,16 +176,27 @@ export type OgCard = {
   tags?: string[]
   path: string
   image?: string
+  // Up to three images fanned out on the right, for section index cards.
+  gallery?: string[]
   byline?: boolean
 }
 
+const galleryFrames = [
+  { left: 0, top: 40, rotate: -6 },
+  { left: 150, top: 150, rotate: 4 },
+  { left: 40, top: 280, rotate: -2 },
+]
+
 export async function renderOgCard(card: OgCard) {
-  const [fonts, hero, avatar] = await Promise.all([
+  const [fonts, hero, avatar, gallery] = await Promise.all([
     loadFonts(),
     card.image ? loadImage(card.image, 476, 470, 'inside') : undefined,
     card.byline ? loadImage('/me.png', 56, 56, 'cover') : undefined,
+    Promise.all((card.gallery || []).slice(0, 3).map((src) => loadImage(src, 300, 200, 'cover'))),
   ])
-  const wide = !hero
+  const shots = gallery.filter((item) => item !== undefined)
+  const side = Boolean(hero || shots.length)
+  const wide = !side
   const date = formatDate(card.date)
   const domain = 'hackyexperiments.com'
 
@@ -206,7 +217,7 @@ export async function renderOgCard(card: OgCard) {
         {/* Accent rail */}
         <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 14, background: colors.primary, display: 'flex' }} />
 
-        <div style={{ display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between', paddingRight: hero ? 48 : 0 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between', paddingRight: side ? 48 : 0 }}>
           <Brand />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
@@ -242,7 +253,7 @@ export async function renderOgCard(card: OgCard) {
               <Tags tags={card.tags} />
             )}
             <div style={{ display: 'flex', fontFamily: 'IBM Plex Mono', fontSize: 20, color: colors.muted }}>
-              {hero || card.byline ? domain : `${domain}${card.path}`}
+              {side || card.byline ? domain : `${domain}${card.path}`}
             </div>
           </div>
         </div>
@@ -262,6 +273,30 @@ export async function renderOgCard(card: OgCard) {
             >
               <img src={hero.src} width={hero.width} height={hero.height} alt='' style={{ borderRadius: 18, objectFit: 'cover' }} />
             </div>
+          </div>
+        ) : null}
+
+        {!hero && shots.length ? (
+          <div style={{ display: 'flex', position: 'relative', width: 500 }}>
+            {shots.map((shot, index) => (
+              <div
+                key={shot.src.slice(-24)}
+                style={{
+                  display: 'flex',
+                  position: 'absolute',
+                  left: galleryFrames[index].left,
+                  top: galleryFrames[index].top - 56,
+                  padding: 10,
+                  background: colors.card,
+                  borderRadius: 20,
+                  border: `2px solid ${colors.border}`,
+                  boxShadow: '0 20px 40px rgba(45, 29, 20, 0.18)',
+                  transform: `rotate(${galleryFrames[index].rotate}deg)`,
+                }}
+              >
+                <img src={shot.src} width={shot.width} height={shot.height} alt='' style={{ borderRadius: 14, objectFit: 'cover' }} />
+              </div>
+            ))}
           </div>
         ) : null}
       </div>
